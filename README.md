@@ -1,4 +1,4 @@
-# DriveTwin — A digital twin for electric vehicle telemetry, energy forecasting, and charging control
+# DriveTwin: A digital twin for electric vehicle telemetry, energy forecasting, and charging control
 
 DriveTwin connects an on-road electric bus to a live monitoring and control system. It forecasts battery use over the remaining route, recommends charging stops, and follows an operator's approval through to measured charging and resumed driving.
 
