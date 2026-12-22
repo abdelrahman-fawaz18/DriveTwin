@@ -7,6 +7,8 @@ The geographic candidate extends the route-aware model with bus-legal OSM routin
 
 ## Ten-journey accuracy result
 
+![Maximum absolute arrival-charge error across all ten journeys.](../engineering/figures/geographic-results.svg)
+
 Candidate 06 passed all ten real OSM journeys with attributed NRCan elevations. All 70 forecasts passed the unchanged accuracy, distance, convergence, reserve, and runtime checks. The same equations and numerical coefficients were used across the ten journeys. The final run is regression evidence: its outcomes had already been inspected during development.
 
 | Journey | Recorded distance | Working minutes | Mapped stops | Largest arrival-charge error, percentage points |

@@ -1,6 +1,26 @@
 # DriveTwin diagrams
 
-Candidates for the GitHub landing page and final project documentation.
+The diagrams trace EV telemetry from the vehicle to storage and forecasting, then show how an approved charging decision reaches the vehicle. The interface and database maps below show the individual reads and writes.
+
+![Vehicle, telemetry service, forecast, advisor, operator and command path.](figures/drivetwin-services.svg)
+
+### Two recorded outcomes
+
+![The recorded battery histories diverge at charging bay 2.](figures/montreal-outcomes.svg)
+
+The chart uses the one-second battery signal from the [two recordings](../verification/browser-demo.md#montréal-trip-comparison). The shaded interval marks measured transfer. Each line stops at the recorded arrival time. The [earlier connected run](../verification/moving-bus-charging.md#connected-montréal-case) provides an independent check of the energy delivered at the station.
+
+### Delivery during a disconnect
+
+![The vehicle holds a packet while offline, retries it and receives confirmation after the database commits.](figures/telemetry-recovery.svg)
+
+A broker acknowledgment confirms delivery to the broker. A matching receipt from the ingestion service allows the vehicle to remove its local copy. [Packet handling and retries](engineering-walkthrough.md#durable-delivery-through-an-outage)
+
+### Geographic study
+
+![The largest absolute error in predicted arrival charge across seven forecasts per journey.](figures/geographic-results.svg)
+
+[Distances, stop counts and model settings](../verification/energy-geographic.md#ten-journey-accuracy-result)
 
 ## 1. DriveTwin system map
 

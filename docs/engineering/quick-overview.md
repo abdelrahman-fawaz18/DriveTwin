@@ -1,17 +1,25 @@
-# DriveTwin at a glance
+# DriveTwin system overview
 
-DriveTwin is a digital twin of a simulated electric bus. It shows the bus's readings, estimates energy needed to finish its route, and sends permitted commands through a separate guarded path. Later observations establish whether the command changed the bus's behavior. SUMO supplies the simulated bus, battery and charging environment.
+DriveTwin uses vehicle telemetry and a physics-based energy model to estimate how much charge an EV will have throughout a trip. If the forecast falls below reserve, the advisor compares the time spent reaching a charging bay, waiting, charging and finishing the route.
 
-![The bus sends readings to the twin; the twin monitors, forecasts, authorizes actions and verifies their observed effect.](figures/twin-at-a-glance.svg)
+In the Montréal case study, an electric bus leaves Gare Centrale with 11.6% charge. Its predicted minimum of 9.33% falls below the 10% reserve, which triggers a search for a charging stop.
 
-| Capability | What happens in this project |
-|---|---|
-| Observe | Twenty standard readings pass through a vehicle disk queue to durable storage, live views, History, export and isolated replay. |
-| Forecast | A physics-based planner follows the remaining real-OSM roads, elevation, turns and stops with explicit vehicle and future-condition assumptions. It keeps the minimum charge as well as arrival charge. |
-| Advise and act | The Charging Advisor compares eligible stops. An approved reviewed offer needs a durable one-use grant before the executor applies it. Acknowledgment and later charging/movement evidence remain separate. |
-| Recover | Original messages can be retried after a disconnect. An uncertain command reservation stays unresolved and cannot be claimed again. |
-| Evaluate | Model accuracy, permissions, command effects, restoration and host behavior have separately scoped evidence. Bench thermal studies do not establish physical bus control accuracy. |
+![The vehicle sends readings for storage, forecasting and review. The approved stop returns through the command service.](figures/drivetwin-services.svg)
 
-For example, the recorded Montréal charging case started at 11.6% charge. The saved no-charge forecast warned of a 9.33% minimum, below the 10% reserve. With the approved stop, independent records measured 4.192 kWh delivered; the bus finished with a lowest observed charge of 10.720%. [Explore the recorded decision](../setup/browser-demo.md) · [Charging evidence](../verification/moving-bus-charging.md#connected-montréal-case)
+[Follow the vehicle through six dashboard views](dashboard-walkthrough.md) · [Explore the route in the demo](https://abdelrahman-elsayed.com/demos/drivetwin/)
 
-One-bus monitoring and separately configured controls define the local scope. Fleet endurance, physical integration, adaptive promotion, automatic background deletion and production deployment remain outside it. Use the [capability matrix](../release/capabilities.md) for supported profiles and evidence, the [technical walkthrough](technical-walkthrough.md) for implementation, and the [launch guide](../setup/launch-app.md) for local operation.
+## Vehicle observations
+
+SUMO advances the bus along the route. The vehicle adapter reads 20 signals through TraCI and stores them locally. A sender publishes the readings over MQTT. Ingestion replies after committing the packet to PostgreSQL. The dashboard retrieves the vehicle’s position, state of charge, speed and signal history through the read API.
+
+## Forecast and recommendation
+
+The route model starts with the latest accepted reading and projects motion along the remaining roads. It accounts for stops, hills, equipment and regenerative braking. If the battery would dip below reserve, the advisor compares compatible bays and departure targets. A farther bay can save time when the closest one has a long wait.
+
+## Charging and observation
+
+At 0:30 in the [recorded trip](https://abdelrahman-elsayed.com/demos/drivetwin/), the operator can approve bay 2 or continue. Both paths reach the destination. The approved stop takes three additional minutes and raises the lowest charge from 9.60% to 10.72%.
+
+The command service checks the approved offer again before handing it to the adapter. A stop acknowledgment establishes the simulator accepted the schedule change. Battery and speed readings establish when transfer began, when the target was reached and when driving resumed.
+
+[Compare the recordings](../verification/browser-demo.md#montréal-trip-comparison) · [Inspect delivery, prediction and command handling](engineering-walkthrough.md) · [Technical walkthrough](technical-walkthrough.md) · [Launcher](../setup/launch-app.md)

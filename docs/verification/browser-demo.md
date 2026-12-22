@@ -1,4 +1,33 @@
-# Branched browser demonstration verification
+# Recorded trip verification
+
+## Montréal trip comparison
+
+The [public demo](https://abdelrahman-elsayed.com/demos/drivetwin/) plays two SUMO recordings of the same bus on the route from Gare Centrale to Parc La Fontaine. Both runs begin at 11.6% charge. Their observations match through 0:30, when playback pauses for a decision.
+
+![Battery histories for the two Montréal trips with a 10% reserve.](../engineering/figures/montreal-outcomes.svg)
+
+| Observation | Charge | Continue |
+|---|---:|---:|
+| Minimum charge | 10.7202% | 9.5969% |
+| Arrival charge | 10.7415% | 9.6182% |
+| Battery transfer | 4.191667 kWh | 0 kWh |
+| Trip duration | 11:36 | 8:36 |
+
+| Trip time | Event |
+|---|---|
+| 0:30 | The public player presents the two choices. |
+| 0:37 | The charging branch records approval for bay 2. |
+| 0:39 | SUMO applies the stop. |
+| 2:43.2 | Charging begins. |
+| 4:23.6 | Battery charge reaches the 12% target. |
+| 4:23.8 | The bus resumes driving. |
+| 6:14 | The branch without a stop first drops below reserve. |
+
+The plot uses the one-second samples. The minima come from the full-resolution summaries. The transfer interval lasts 100.4 seconds. The travel time difference includes the entire stop and its effect on the rest of the drive.
+
+[Accepted recordings](#accepted-matched-recordings) · [30-second checkpoint](#dashboard-alignment-and-30-second-checkpoint) · [Operating instructions](../setup/browser-demo.md)
+
+## Recording and deployment history
 
 **Status: Public two-outcome demonstration verified.** The matched recordings, semantic export, actual-case browser checks, privacy review, and static packaging passed on November 17, 2026. The [Cloudflare deployment](https://drivetwin-demo.pages.dev/) passed anonymous HTTPS verification on November 18, 2026 (UTC). This record does not change the accepted simulation release, model evaluations, ten-bus deferral, or live command authority. [Accepted release](../release/verification.md) · [Design](../design/branched-browser-demo.md)
 

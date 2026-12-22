@@ -1,10 +1,18 @@
-# Prepare and open the interactive browser demonstration
+# Recorded browser demonstration
 
-The demonstration is a separate static site. A visitor needs a modern browser and a link; SUMO, Docker, PostgreSQL, credentials, and model workers are not required on the visitor's computer. The local live dashboard and authenticated replay keep their existing behavior and permissions. [Design](../design/branched-browser-demo.md) · [Contract](../design/browser-demo-contract.md) · [Verification status](../verification/browser-demo.md)
+[Open the Montréal trip](https://abdelrahman-elsayed.com/demos/drivetwin/) · [Interactive case study](https://abdelrahman-elsayed.com/work/drivetwin/) · [Dashboard walkthrough](../engineering/dashboard-walkthrough.md) · [Recorded outcomes](../verification/browser-demo.md#montréal-trip-comparison)
+
+## Explore the route
+
+1. Start the recording to follow the bus from Gare Centrale, or jump to the charging decision at 30 seconds.
+2. Review the expected minimum charge, proposed bay and target. Approve the stop or continue toward Parc La Fontaine.
+3. Use the playback speed and time controls to inspect the route, battery history and activity. At arrival, compare both recordings or review the alternative decision.
+
+The browser reads the packaged recordings. The full local system runs SUMO, the message broker, storage, forecast and command services. See the [local setup](../release/demo.md) to run those services.
 
 ## Current readiness
 
-**The two-outcome demo is available online:** [open the recorded demo](https://drivetwin-demo.pages.dev/). Its deployed file fingerprints and both decisions passed anonymous HTTPS verification. The November 17 matched Montréal recordings passed the physical-history, charging-effect, browser, privacy, and packaging checks. Open the existing accepted local site with `python scripts/demo/serve.py`; preparing another pair is unnecessary for normal use. [Measured outcomes](../verification/browser-demo.md#accepted-matched-recordings)
+The [verification record](../verification/browser-demo.md) describes the capture and hosting checks. To open an existing local package, run `python scripts/demo/serve.py`. The procedure below prepares a fresh package for maintainers.
 
 ## Prepare a new local case
 
@@ -82,4 +90,4 @@ The browser checker uses the existing `.runtime/playwright-browsers` installatio
 
 The `site` directory is the upload candidate; it includes a root `index.html`, `demo.html`, relative assets, the two-outcome case, and notices. Both root hosting and a project subpath are checked. There is no backend configuration or secret to provision. No external tile service is needed.
 
-Review that exact directory and its adjacent `site-publication.json` inventory before selecting a public destination. Cloudflare Pages Direct Upload is the selected hosting path. The [hosting procedure](browser-demo-hosting.md) prepares a separate fingerprint-checked ZIP, adds static security and cache headers, and checks both decisions without using a visible browser. A website subpath or static GitHub Pages deployment can also serve the original static candidate. Public upload, repository/remote changes, and domain setup require explicit authorization for the reviewed candidate and destination. A public URL is added to the README after anonymous hosted verification. [Publication rules](../release/publication.md)
+Review that exact directory and its adjacent `site-publication.json` inventory before selecting a public destination. The portfolio serves the public recording at [/demos/drivetwin/](https://abdelrahman-elsayed.com/demos/drivetwin/). The original Cloudflare Pages package is documented separately. The [hosting procedure](browser-demo-hosting.md) prepares a separate fingerprint-checked ZIP, adds static security and cache headers, and checks both decisions without using a visible browser. A website subpath or static GitHub Pages deployment can also serve the original static candidate. Public upload, repository/remote changes, and domain setup require explicit authorization for the reviewed candidate and destination. [Publication rules](../release/publication.md)

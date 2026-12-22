@@ -1,6 +1,14 @@
-# Documentation
+# DriveTwin documentation
 
-DriveTwin is a local digital twin for a SUMO electric bus. Start with the [capability and evidence matrix](release/capabilities.md) for current supported behavior and the [release record](release/verification.md) for source-bound acceptance gates. Roads and elevation represent real geography; bus readings, chargers and future operating conditions are simulated or declared inputs.
+DriveTwin combines electric vehicle telemetry with route energy forecasts and charging control. The electric bus case study uses SUMO to follow a vehicle along mapped roads and measure how a charging stop changes the trip.
+
+| Start here | Follow the project |
+|---|---|
+| Explore DriveTwin | [Recorded trip](https://abdelrahman-elsayed.com/demos/drivetwin/) · [Case study](https://abdelrahman-elsayed.com/work/drivetwin/) · [Dashboard walkthrough](engineering/dashboard-walkthrough.md) · [Compare outcomes](verification/browser-demo.md#montréal-trip-comparison) |
+| Trace the software | [System overview](engineering/quick-overview.md) · [Diagrams](engineering/diagrams.md) · [Source and failure cases](engineering/engineering-walkthrough.md) · [Implementation details](engineering/technical-walkthrough.md) |
+| Run locally | [Environment](setup/windows-wsl.md) · [Monitoring example](release/demo.md) · [Geographic scenarios](../simulation/geographic/README.md) · [Launcher](setup/launch-app.md) |
+
+The [capability matrix](release/capabilities.md) maps each function to its operating conditions and measurements. The [release record](release/verification.md) lists the acceptance checks.
 
 ## Start and operate
 

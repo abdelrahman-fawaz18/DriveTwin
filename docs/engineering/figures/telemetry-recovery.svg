@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The vehicle keeps the packet during an outage. After reconnection, it resends the packet and removes it only when the server confirms storage." viewBox="0 0 880 217" width="880" height="217" font-family="DM Sans, Segoe UI, Arial, sans-serif">
+<title>The vehicle keeps the packet during an outage. After reconnection, it resends the packet and removes it only when the server confirms storage.</title>
+<rect x="0" y="0" width="880" height="217" rx="18" fill="#181e26"/>
+<text x="175" y="28" fill="#f5ede7" font-size="20" font-weight="650" text-anchor="middle">Vehicle queue</text>
+<text x="705" y="28" fill="#f5ede7" font-size="20" font-weight="650" text-anchor="middle">Server</text>
+<path d="M175 42V193 M705 42V193" stroke="#697886" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.5" />
+<text x="440" y="63" fill="#ffcc84" font-size="18" font-weight="550" text-anchor="middle">Connection lost</text>
+<path d="M175 76H425" stroke="#ffcc84" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="175" cy="76" r="5" fill="#ffcc84" stroke="#181e26" stroke-width="2"/>
+<path d="M435 71l10 10m0 -10l-10 10" stroke="#ffcc84" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.5" />
+<text x="440" y="117" fill="#95c9ff" font-size="18" font-weight="550" text-anchor="middle">Resend original packet</text>
+<path d="M175 130H705m-10 -6l10 6 -10 6" stroke="#95c9ff" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" />
+<circle cx="175" cy="130" r="5" fill="#95c9ff" stroke="#181e26" stroke-width="2"/>
+<text x="440" y="171" fill="#7de3c8" font-size="18" font-weight="550" text-anchor="middle">Receipt after database commit</text>
+<path d="M705 184H175m10 -6l-10 6 10 6" stroke="#7de3c8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2" />
+<circle cx="705" cy="184" r="5" fill="#7de3c8" stroke="#181e26" stroke-width="2"/>
+<text x="158" y="81" fill="#c4c7cf" font-size="17" font-weight="550" text-anchor="end">Keep packet</text>
+<text x="722" y="135" fill="#c4c7cf" font-size="17" font-weight="550" text-anchor="start">Save readings</text>
+<text x="158" y="189" fill="#c4c7cf" font-size="17" font-weight="550" text-anchor="end">Remove packet</text>
+</svg>
